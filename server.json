@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "run.spru/prompt-compressor",
+  "name": "Stason1985/prompt-compressor",
   "description": "Compresses vague prompts into a short command with no facts lost (20.2% medium, 21.7% high).",
   "version": "1.3.0",
   "websiteUrl": "https://optimizator.spru.site/",
