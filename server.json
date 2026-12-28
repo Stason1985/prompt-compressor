@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Stason1985/prompt-compressor",
-  "description": "Prompt compression for AI agents: shorten verbose prompts, save tokens and context, lose no facts.",
-  "version": "1.3.7",
+  "description": "Compress verbose prompts: prompt compression, token saver, less LLM cost, no facts lost.",
+  "version": "1.3.8",
   "websiteUrl": "https://optimizator.spru.site/",
   "remotes": [
     {
@@ -14,7 +14,7 @@
       "url": "https://optimizator-mcp.spru.run/sse"
     }
   ],
-  "title": "Prompt Compressor — prompt compression and token savings",
+  "title": "Prompt Compressor — compress prompts, save tokens",
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "pricing": {
@@ -40,7 +40,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "prompt-compressor-spru",
-      "version": "1.3.7",
+      "version": "1.3.8",
       "transport": {
         "type": "stdio"
       },
