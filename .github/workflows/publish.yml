@@ -1,7 +1,8 @@
-name: publish-image-and-npm
+name: publish-image
 
-# Автопубликация образа в GHCR (нужен официальному MCP Registry) и пакета в npm
-# (registryType: npm в server.json). Запускается при пуше в main и по тегу.
+# Сборка и публикация образа в GHCR (нужен официальному MCP Registry).
+# Публикация в npm выполняется вручную из локальной машины (см. README, раздел npm)
+# и намеренно не автоматизирована: токен хранится вне репозитория.
 
 on:
   push:
@@ -29,18 +30,7 @@ jobs:
           context: .
           file: Dockerfile.mcp
           push: true
+          # теги GHCR обязаны быть в нижнем регистре
           tags: |
-            ghcr.io/${{ github.repository_owner }}/prompt-compressor-mcp:latest
-            ghcr.io/${{ github.repository_owner }}/prompt-compressor-mcp:${{ github.sha }}
-
-  npm:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          registry-url: 'https://registry.npmjs.org'
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+            ghcr.io/stason1985/prompt-compressor-mcp:latest
+            ghcr.io/stason1985/prompt-compressor-mcp:${{ github.sha }}
