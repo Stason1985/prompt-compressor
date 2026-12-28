@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "prompt-compressor": {
+      "type": "http",
+      "url": "https://optimizator-mcp.spru.run/mcp"
+    }
+  }
+}

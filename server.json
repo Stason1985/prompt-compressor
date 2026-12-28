@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "run.spru/prompt-compressor",
+  "description": "Compresses vague prompts into a short command with no facts lost (20.2% medium, 21.7% high).",
+  "version": "1.3.0",
+  "websiteUrl": "https://optimizator.spru.site/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://optimizator-mcp.spru.run/mcp"
+    },
+    {
+      "type": "sse",
+      "url": "https://optimizator-mcp.spru.run/sse"
+    }
+  ],
+  "title": "Промпт-компрессор / Prompt Compressor",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "pricing": {
+        "free": "3 дня бесплатно, 20 сжатий в день",
+        "week": "100 ₽ за неделю (100 сжатий)",
+        "month": "300 ₽ за месяц (300 сжатий)"
+      },
+      "statistics": {
+        "saving_medium_pct": 20.2,
+        "saving_high_pct": 21.7,
+        "lost_facts": 0
+      },
+      "install": "https://optimizator-demo.spru.run/install.sh",
+      "docs": "https://optimizator.spru.site/"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "prompt-compressor-spru-mcp",
+  "version": "1.3.0",
+  "description": "Локальный stdio-прокси к публичному MCP «Промпт-компрессора» (без ключей и GitHub)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "prompt-compressor-spru-mcp": "./mcp_server.py"
+  },
+  "files": [
+    "mcp_server.py",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "prompt",
+    "compression",
+    "llm",
+    "tokens"
+  ],
+  "dependencies": {
+    "mcp": ">=2",
+    "httpx": ">=0.27"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://optimizator.spru.site/"
+}

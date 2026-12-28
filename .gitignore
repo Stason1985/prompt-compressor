@@ -1,0 +1,33 @@
+# Ключи и секреты — никогда в репозиторий
+*.key
+*.pem
+КЛЮЧ.txt
+*КЛЮЧ*
+.env
+.env.*
+!.env.example
+secrets/
+
+# Корпус и персональные данные
+corpus/
+data/
+*.csv
+*.xlsx
+*.docx
+notes/
+NOTES.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Локальное
+.DS_Store
+*.log

@@ -1,0 +1,13 @@
+{
+  "name": "prompt-compressor-spru",
+  "owner": {
+    "name": "szhmi"
+  },
+  "plugins": [
+    {
+      "name": "prompt-compressor",
+      "source": "./",
+      "description": "Сжатие длинных промптов без потери фактов. Бесплатный MCP-эндпоинт, ключ не нужен."
+    }
+  ]
+}
