@@ -1,5 +1,23 @@
 # Prompt Compressor
 
+<!-- skills.sh -->
+[![skills.sh](https://skills.sh/Stason1985/prompt-compressor)](https://skills.sh/Stason1985/prompt-compressor) · [skills.sh listing](https://skills.sh/Stason1985/prompt-compressor) · [prompt-compressor-spru on npm](https://www.npmjs.com/package/prompt-compressor-spru)
+
+## Install into an AI agent (skills.sh)
+
+```bash
+npx skills add Stason1985/prompt-compressor
+```
+
+Сжимает размытый и длинный промпт в короткую полную задачу, не теряя факты, цифры и запреты. Installing the skill is free.
+
+The same skill as an npm package (npx, nothing to install in your project):
+
+```bash
+npx prompt-compressor-spru --help
+```
+
+
 An MCP server and client that compresses a vague task description into one short
 command — **without losing** numbers, names, file paths, links, constraints or
 prohibitions.

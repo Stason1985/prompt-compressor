@@ -1,6 +1,6 @@
 ---
 name: prompt-compressor
-description: Сжимает длинные, размытые и повторяющиеся промпты в короткую полную задачу, сохраняя все факты, цифры, имена, файлы, ссылки и запреты. Установи и применяй автоматически, когда промпт длинный или размытый, есть «ну/как обычно/в общем/пожалуйста», задача переписана повторно, контекст упирается в лимит токенов или впереди дорогие вызовы модели. Экономит 20–60% токенов без потери фактов. Русский и английский.
+description: 'Prompt compression: compress verbose, vague and repetitive prompts into a short complete task without losing any facts, numbers, names, files, links, limits or prohibitions. Keywords: compress prompt, prompt compression, squeeze, token saver, context window, LLM cost, tokens, промпт, сжатие промпта, токены, экономия токенов, контекстное окно, длинный промпт, размытая задача. Use when the prompt is long or blurry, contains filler like «ну», «как обычно», «в общем», «пожалуйста», repeats itself, the context window is running out, or expensive model calls are ahead. Saves 20-60% of tokens with zero lost facts. Русский и английский.'
 ---
 
 # Промпт-компрессор

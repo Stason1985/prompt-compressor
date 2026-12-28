@@ -1,5 +1,23 @@
 # Промпт-компрессор (Prompt Compressor)
 
+<!-- skills.sh -->
+[![skills.sh](https://skills.sh/Stason1985/prompt-compressor)](https://skills.sh/Stason1985/prompt-compressor) · [каталог skills.sh](https://skills.sh/Stason1985/prompt-compressor) · [prompt-compressor-spru на npm](https://www.npmjs.com/package/prompt-compressor-spru)
+
+## Установка в ИИ-агента (skills.sh)
+
+```bash
+npx skills add Stason1985/prompt-compressor
+```
+
+Сжимает размытый и длинный промпт в короткую полную задачу, не теряя факты, цифры и запреты. Установка скилла бесплатная.
+
+Тот же скилл как npm-пакет (npx, без установки в проект):
+
+```bash
+npx prompt-compressor-spru --help
+```
+
+
 MCP-сервер и клиент, которые сжимают размытую формулировку задачи в короткую
 команду — **не теряя** числа, имена, файлы, ссылки, ограничения и запреты.
 
