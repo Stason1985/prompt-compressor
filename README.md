@@ -65,6 +65,19 @@ curl -fsSL https://optimizator-demo.spru.run/install.sh | sh
 
 Требуется только Python 3 (стандартная библиотека). Ключ не нужен.
 
+### Вариант 0.5. Через skills.sh или репозиторий GitHub
+
+Репозиторий публичный: https://github.com/Stason1985/prompt-compressor
+
+```sh
+npx skills add Stason1985/prompt-compressor     # установка скилла в клиент
+git clone https://github.com/Stason1985/prompt-compressor.git
+```
+
+Скилл лежит в `skills/prompt-compressor/SKILL.md`, скрипт сжатия — в
+`skills/prompt-compressor/scripts/compress.py`. Ничего платить и регистрировать
+не нужно: сжатие идёт через публичный MCP `https://optimizator-mcp.spru.run/mcp`.
+
 ### Вариант 1. Удалённый эндпоинт (ничего ставить не нужно)
 
 Скопируйте готовый конфиг и укажите свой путь к нему.

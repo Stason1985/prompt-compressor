@@ -59,6 +59,19 @@ Flags: `--check` (connection check only), `--client claude-code|claude-desktop|c
 Files: `https://optimizator-demo.spru.run/prompt-compressor.zip` and
 `https://optimizator-demo.spru.run/install.sh`. Python 3 standard library only, no key needed.
 
+### Option 0.5. Via skills.sh or the GitHub repository
+
+The repository is public: https://github.com/Stason1985/prompt-compressor
+
+```sh
+npx skills add Stason1985/prompt-compressor     # install the skill into a client
+git clone https://github.com/Stason1985/prompt-compressor.git
+```
+
+The skill lives in `skills/prompt-compressor/SKILL.md` and the compression script
+in `skills/prompt-compressor/scripts/compress.py`. No sign-up and no payment:
+compression runs through the public MCP `https://optimizator-mcp.spru.run/mcp`.
+
 ### Option 1. Remote endpoint (nothing to install)
 
 **Claude Desktop** (`claude_desktop_config.json`):
