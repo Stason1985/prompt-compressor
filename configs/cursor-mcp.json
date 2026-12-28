@@ -2,7 +2,10 @@
   "mcpServers": {
     "prompt-compressor": {
       "command": "npx",
-      "args": ["-y", "prompt-compressor-spru-mcp"],
+      "args": [
+        "-y",
+        "prompt-compressor-spru-mcp"
+      ],
       "env": {
         "SPRU_OPTIMIZER_MCP_URL": "https://optimizator-mcp.spru.run/mcp"
       }

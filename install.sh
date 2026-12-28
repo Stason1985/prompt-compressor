@@ -1,7 +1,11 @@
 #!/bin/sh
 # Промпт-компрессор — установка одной командой.
 #   curl -fsSL https://optimizator-demo.spru.run/install.sh | sh
-# Никаких ключей, только стандартная библиотека Python 3.
+# Установка бесплатная, оплачивается использование: лицензионный ключ
+# (PC-XXXX-XXXX-XXXX) выдаёт Telegram-бот https://t.me/szhmi_zadachu_bot (/buy).
+# Ключ подхватывается автоматически: переменная окружения SPRU_OPTIMIZER_LICENSE
+# (приоритет) или файл ~/.prompt-compressor/license.json (SPRU_OPTIMIZER_LICENSE_FILE).
+# Только стандартная библиотека Python 3.
 #
 # Флаги:
 #   --check      проверить связь с MCP и ничего не устанавливать (dry-run)
@@ -62,15 +66,38 @@ PYEOF
 
 say "== Промпт-компрессор: проверка связи с MCP =="
 CHECK_OUT=$("$PY" - "$MCP_URL" <<'PYEOF'
-import json, sys, urllib.request
+import json, os, sys, urllib.error, urllib.request
+from pathlib import Path
 
 url = sys.argv[1]
+
+LICENSE_ENV = "SPRU_OPTIMIZER_LICENSE"
+LICENSE_FILE_ENV = "SPRU_OPTIMIZER_LICENSE_FILE"
+
+
+def license_key():
+    """Ключ лицензии: переменная окружения (приоритет), иначе файл."""
+    env = os.environ.get(LICENSE_ENV, "").strip()
+    if env:
+        return env
+    path = os.environ.get(LICENSE_FILE_ENV, "").strip()
+    if not path:
+        path = str(Path.home() / ".prompt-compressor" / "license.json")
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return ""
+    return str(data.get("license_key") or data.get("license") or "").strip()
+
 
 def post(payload, session=None):
     data = json.dumps(payload).encode()
     req = urllib.request.Request(url, data=data, method="POST")
     req.add_header("Content-Type", "application/json")
     req.add_header("Accept", "application/json, text/event-stream")
+    key = license_key()
+    if key:
+        req.add_header("X-License-Key", key)
     if session:
         req.add_header("Mcp-Session-Id", session)
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -127,6 +154,26 @@ try:
     print("Потерянные факты: " + (", ".join(lost) if lost else "нет"))
     print(json.dumps({"ok": True, "body": body, "saving": saving, "missing": lost},
                      ensure_ascii=False))
+except urllib.error.HTTPError as e:
+    if e.code == 402:
+        print("== Промпт-компрессор: доступ закрыт — нужна лицензия ==")
+        print("Закончилось: пробный период или пакет сжатий.")
+        print("")
+        print("Тарифы:")
+        print("  • Пробный период — бесплатно, 3 дня, 20 сжатий в сутки.")
+        print("  • Пакет 100 — 100 ₽ за 100 сжатий, 7 дней.")
+        print("  • Пакет 300 — 300 ₽ за 300 сжатий, 30 дней.")
+        print("")
+        print("Как купить: Telegram Stars прямо в боте https://t.me/szhmi_zadachu_bot (любая страна).")
+        print("Для России — СБП по реквизитам вручную: https://optimizator.spru.site/")
+        print("Ключ выдаёт бот (команда /buy), формат PC-XXXX-XXXX-XXXX.")
+        print("")
+        print("Как применить ключ:")
+        print("  export SPRU_OPTIMIZER_LICENSE=PC-XXXX-XXXX-XXXX")
+        print("  или сохранить в файл ~/.prompt-compressor/license.json")
+        print(json.dumps({"ok": False, "error": "license_required"}, ensure_ascii=False))
+    else:
+        print(json.dumps({"ok": False, "error": "HTTP %s" % e.code}, ensure_ascii=False))
 except Exception as e:
     print(json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False))
 PYEOF
@@ -135,6 +182,7 @@ say "$CHECK_OUT"
 
 case "$CHECK_OUT" in
   *'"ok": true'*|*'"ok":true'*) : ;;
+  *license_required*) say "Установка остановлена: нужна лицензия. Купить — https://t.me/szhmi_zadachu_bot (/buy)" >&2; exit 1 ;;
   *) say "Связь с MCP не установлена — установка не продолжена." >&2; exit 1 ;;
 esac
 
@@ -176,9 +224,19 @@ say ""
 cat "$CONFIG_FILE"
 say ""
 say "Поддерживаются: Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Continue."
-say "Ключ не нужен: адрес сервера https://optimizator-mcp.spru.run/mcp уже в конфиге."
-say "Тарифы: 3 дня бесплатно, потом 100 ₽ за неделю, 300 ₽ за месяц."
-say "Документация: https://optimizator.spru.site/"
+say "Адрес сервера https://optimizator-mcp.spru.run/mcp уже в конфиге."
+say ""
+say "== Лицензия и оплата =="
+say "Установка бесплатная, платится использование."
+say "Ключ выдаёт Telegram-бот: https://t.me/szhmi_zadachu_bot (команда /buy), формат PC-XXXX-XXXX-XXXX."
+say "Оплата — Telegram Stars в боте (работает в любой стране); для России — СБП по реквизитам вручную."
+say "Тарифы: пробный период 3 дня / 20 сжатий в сутки бесплатно; 100 ₽ за 100 сжатий (7 дней); 300 ₽ за 300 сжатий (30 дней)."
+say ""
+say "Как передать ключ (подхватывается автоматически):"
+say "  export SPRU_OPTIMIZER_LICENSE=PC-XXXX-XXXX-XXXX"
+say "  или файл ~/.prompt-compressor/license.json (путь меняется через SPRU_OPTIMIZER_LICENSE_FILE)"
+say "Ключ подставляется сам в заголовке X-License-Key — вручную передавать не нужно."
+say "Документация и тарифы: https://optimizator.spru.site/"
 
 if [ -n "$CLIENT" ] && [ "$WRITE_CONFIG" -eq 1 ]; then
   say ""

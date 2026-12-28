@@ -8,6 +8,12 @@
   SPRU_OPTIMIZER_MCP_URL — адрес публичного MCP-эндпоинта (по умолчанию
                            https://optimizator-mcp.spru.run/mcp)
   SPRU_OPTIMIZER_MCP_TOKEN — необязательный токен, если сервер его требует
+  SPRU_OPTIMIZER_LICENSE — лицензионный ключ PC-XXXX-XXXX-XXXX
+  SPRU_OPTIMIZER_LICENSE_FILE — путь к файлу с ключом
+                           (по умолчанию ~/.prompt-compressor/license.json)
+
+Прокси сам подставляет заголовок X-License-Key при каждом вызове:
+ключ берётся из переменной окружения (приоритет) или из файла.
 
 Запуск вручную (для проверки):
   python mcp_server.py
@@ -17,8 +23,10 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import sys
+from pathlib import Path
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
@@ -41,11 +49,34 @@ app = MCPServer(
 
 LEVELS = ("none", "low", "medium", "high")
 
+LICENSE_ENV = "SPRU_OPTIMIZER_LICENSE"
+LICENSE_FILE_ENV = "SPRU_OPTIMIZER_LICENSE_FILE"
+DEFAULT_LICENSE_FILE = Path.home() / ".prompt-compressor" / "license.json"
+
+
+def license_key() -> str:
+    """Лицензионный ключ: переменная окружения (приоритет) или файл."""
+    env = os.environ.get(LICENSE_ENV, "").strip()
+    if env:
+        return env
+    custom = os.environ.get(LICENSE_FILE_ENV, "").strip()
+    path = Path(custom).expanduser() if custom else DEFAULT_LICENSE_FILE
+    try:
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return str(data.get("license_key") or data.get("license") or "").strip()
+    except Exception:
+        pass
+    return ""
+
 
 def _headers() -> dict[str, str]:
     headers: dict[str, str] = {}
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
+    key = license_key()
+    if key:
+        headers["X-License-Key"] = key
     return headers
 
 

@@ -6,7 +6,8 @@ prohibitions.
 
 - 🌐 Public MCP endpoint: `https://optimizator-mcp.spru.run/mcp`
   (SSE: `https://optimizator-mcp.spru.run/sse`)
-- 🔌 HTTP API: `https://optimizator-api.spru.run/` (header `X-API-Key`)
+- 🔌 HTTP API: `https://optimizator-api.spru.run/` (header `X-License-Key`)
+- 🔑 License: key `PC-XXXX-XXXX-XXXX` from the Telegram bot, attached automatically
 - 🤖 Telegram bot: [@szhmi_zadachu_bot](https://t.me/szhmi_zadachu_bot)
 - 📄 Landing page: <https://optimizator.spru.site/>
 
@@ -42,7 +43,7 @@ models.
 
 ## Install
 
-### Option 0. One command (no GitHub, no keys)
+### Option 0. One command (no GitHub)
 
 ```sh
 curl -fsSL https://optimizator-demo.spru.run/install.sh | sh
@@ -57,7 +58,8 @@ Flags: `--check` (connection check only), `--client claude-code|claude-desktop|c
 `--no-config`.
 
 Files: `https://optimizator-demo.spru.run/prompt-compressor.zip` and
-`https://optimizator-demo.spru.run/install.sh`. Python 3 standard library only, no key needed.
+`https://optimizator-demo.spru.run/install.sh`. Python 3 standard library only.
+Installation is free — usage is paid (see "License and payment").
 
 ### Option 0.5. Via skills.sh or the GitHub repository
 
@@ -69,8 +71,9 @@ git clone https://github.com/Stason1985/prompt-compressor.git
 ```
 
 The skill lives in `skills/prompt-compressor/SKILL.md` and the compression script
-in `skills/prompt-compressor/scripts/compress.py`. No sign-up and no payment:
-compression runs through the public MCP `https://optimizator-mcp.spru.run/mcp`.
+in `skills/prompt-compressor/scripts/compress.py`. Installation is free;
+compression runs through the MCP `https://optimizator-mcp.spru.run/mcp`. The license
+key is picked up automatically (environment variable or file) — see "License and payment".
 
 ### Option 1. Remote endpoint (nothing to install)
 
@@ -143,6 +146,8 @@ Environment variables:
 |---|---|---|
 | `SPRU_OPTIMIZER_MCP_URL` | public MCP endpoint | `https://optimizator-mcp.spru.run/mcp` |
 | `SPRU_OPTIMIZER_MCP_TOKEN` | optional token if the server requires auth | empty |
+| `SPRU_OPTIMIZER_LICENSE` | license key (priority over the file) | empty |
+| `SPRU_OPTIMIZER_LICENSE_FILE` | path to the key file | `~/.prompt-compressor/license.json` |
 
 ## HTTP API
 
@@ -153,8 +158,9 @@ curl -sS https://optimizator-api.spru.run/squeeze \
   -d '{"task":"Make a hook ... and make it pretty, better, and ask if unclear","level":"high"}'
 ```
 
-The API key comes with a subscription. There are no keys in this repository and
-there should never be any.
+The license key comes from the Telegram bot. There are no keys in this repository
+and there should never be any. The HTTP API accepts the key both as
+`X-License-Key` and as `X-API-Key`.
 
 The response contains `command`, `body`, `level`, `saving_pct`, `input_tokens`,
 `output_tokens`, `entities`, `constraints`, `questions` and `safety`.
@@ -180,31 +186,101 @@ Published server manifests:
 
 ## Install via npm and PyPI
 
-Auto-install channels for AI agents are built and verified: the `prompt-compressor-spru`
-packages were packed, installed and their `--check` (a real `spru_squeeze` call to the public
-MCP) was run in a clean environment. Publishing to the registries waits for the owner's
-credentials, so the commands start working once the packages are released:
+The packages `prompt-compressor-spru` (CLI) and `prompt-compressor-spru-mcp` (stdio proxy)
+are published on npm; `--check` performs a real `spru_squeeze` call to the public MCP.
 
 ```sh
-npx prompt-compressor-spru --check          # npm
+npx prompt-compressor-spru --check          # npm, CLI
+npx -y prompt-compressor-spru-mcp           # stdio MCP proxy
 pipx install prompt-compressor-spru         # PyPI
 prompt-compressor --client claude-code
 ```
 
 Flags: `--check`, `--client <claude-code|claude-desktop|cursor|vscode|windsurf|continue>`,
-`--compress`, `--version`, `--help`. No keys, no dependencies.
+`--compress`, `--license <PC-XXXX-XXXX-XXXX>`, `--license-status`, `--license clear`,
+`--version`, `--help`. No dependencies.
 
-## Pricing and trial
+## License and payment
 
-- 3 free days: 20 processings per day (full access to compression).
-- One-time 100 RUB: a package of 100 compressions.
-- 300 RUB per month: 300 compressions for 30 days (the retail cap).
-- 100 RUB: weekly pack of 100 compressions, no subscription.
+Installation is free — usage is paid. Buy the key in the Telegram bot
+[@szhmi_zadachu_bot](https://t.me/szhmi_zadachu_bot) (command `/buy`); the bot
+issues it in the `PC-XXXX-XXXX-XXXX` format.
 
-Details and payments — via the Telegram bot [@szhmi_zadachu_bot](https://t.me/szhmi_zadachu_bot)
-and the landing page <https://optimizator.spru.site/>.
+| Plan | Price | What you get |
+|---|---|---|
+| Trial | free | 3 days, 20 compressions per day |
+| Pack 100 | 100 ₽ | 100 compressions, 7 days |
+| Pack 300 | 300 ₽ | 300 compressions, 30 days |
 
-## License
+Payment is Telegram Stars inside the bot (works in any country); in Russia you can
+also pay manually by SBP using the details the bot sends on request. There are no
+annual or corporate plans.
+
+The key is picked up automatically — you never pass it by hand:
+
+```bash
+# environment variable (takes priority)
+export SPRU_OPTIMIZER_LICENSE=PC-XXXX-XXXX-XXXX
+
+# or a file: ~/.prompt-compressor/license.json  (key "license_key")
+# override the path with SPRU_OPTIMIZER_LICENSE_FILE
+```
+
+The client attaches the `X-License-Key` header to every API and MCP request
+(for SSE MCP the key travels in `?license_key=`). When access runs out, you get a
+human-readable message: what ended and where to buy.
+
+You can store and inspect the key from the CLI:
+
+```bash
+npx prompt-compressor-spru --license PC-XXXX-XXXX-XXXX   # save (file, mode 0600)
+npx prompt-compressor-spru --license-status                # plan, remaining, expiry
+npx prompt-compressor-spru --license clear                 # remove the key
+```
+
+Config examples:
+
+```json
+// Claude Code — ~/.mcp.json
+{
+  "mcpServers": {
+    "prompt-compressor": {
+      "type": "http",
+      "url": "https://optimizator-mcp.spru.run/mcp",
+      "headers": { "X-License-Key": "${SPRU_OPTIMIZER_LICENSE}" }
+    }
+  }
+}
+```
+
+```json
+// Cursor — ~/.cursor/mcp.json
+{
+  "mcpServers": {
+    "prompt-compressor": {
+      "url": "https://optimizator-mcp.spru.run/mcp",
+      "headers": { "X-License-Key": "${SPRU_OPTIMIZER_LICENSE}" }
+    }
+  }
+}
+```
+
+```json
+// VS Code — ~/.vscode/mcp.json
+{
+  "servers": {
+    "prompt-compressor": {
+      "type": "http",
+      "url": "https://optimizator-mcp.spru.run/mcp",
+      "headers": { "X-License-Key": "${SPRU_OPTIMIZER_LICENSE}" }
+    }
+  }
+}
+```
+
+Details — on the landing page <https://optimizator.spru.site/>.
+
+## Code license
 
 The client code is MIT (see [LICENSE](LICENSE)). The service itself is a paid
 product: <https://optimizator.spru.site/>.

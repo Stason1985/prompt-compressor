@@ -2,7 +2,10 @@
   "mcpServers": {
     "prompt-compressor": {
       "type": "http",
-      "url": "https://optimizator-mcp.spru.run/mcp"
+      "url": "https://optimizator-mcp.spru.run/mcp",
+      "headers": {
+        "X-License-Key": "${SPRU_OPTIMIZER_LICENSE}"
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 # Установка «Промпт-компрессора» без GitHub
 
-Одна команда, без ключей, без регистрации:
+Одна команда, без регистрации (установка бесплатная, платится использование):
 
 ```sh
 curl -fsSL https://optimizator-demo.spru.run/install.sh | sh
@@ -23,7 +23,30 @@ curl -fsSL https://optimizator-demo.spru.run/install.sh | sh
 
 MCP-эндпоинт: `https://optimizator-mcp.spru.run/mcp`
 Инструменты: `spru_prepare`, `spru_squeeze`, `spru_coach`, `spru_decompose`.
-Тарифы: 3 дня бесплатно, 100 ₽ за неделю, 300 ₽ за месяц.
+
+## Лицензия и оплата
+
+Установка бесплатная — платится использование. Ключ выдаёт Telegram-бот
+[@szhmi_zadachu_bot](https://t.me/szhmi_zadachu_bot) (команда `/buy`), формат
+`PC-XXXX-XXXX-XXXX`.
+
+- Пробный период — бесплатно, 3 дня, 20 сжатий в сутки.
+- Пакет 100 — 100 ₽ за 100 сжатий, 7 дней.
+- Пакет 300 — 300 ₽ за 300 сжатий, 30 дней.
+
+Оплата — Telegram Stars прямо в боте (работает в любой стране); для России — ручной
+СБП по реквизитам от бота. Годовых и корпоративных тарифов нет.
+
+Как передать ключ (подхватывается автоматически, в заголовке `X-License-Key`):
+
+```bash
+export SPRU_OPTIMIZER_LICENSE=PC-XXXX-XXXX-XXXX
+# или файл ~/.prompt-compressor/license.json с полем "license_key"
+# путь файла меняется через SPRU_OPTIMIZER_LICENSE_FILE
+```
+
+Тарифы и оплата: <https://optimizator.spru.site/>.
+
 
 ## Установка через npm и PyPI
 
