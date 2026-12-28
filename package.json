@@ -1,6 +1,6 @@
 {
   "name": "prompt-compressor-spru-mcp",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Локальный stdio-прокси к публичному MCP «Промпт-компрессора» (без ключей и GitHub)",
   "license": "MIT",
   "type": "module",
