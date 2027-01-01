@@ -1,6 +1,6 @@
 {
   "name": "prompt-compressor-spru-mcp",
-  "version": "1.3.7",
+  "version": "1.3.9",
   "description": "Локальный stdio-прокси к публичному MCP «Промпт-компрессора». Ключ лицензии подставляется автоматически.",
   "license": "MIT",
   "type": "commonjs",
@@ -46,7 +46,7 @@
     "node": ">=18"
   },
   "homepage": "https://optimizator-demo.spru.run/",
-  "author": "Spru <szhmi@pm.me>",
+  "author": "Prompt Compressor contributors",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Stason1985/prompt-compressor.git"
