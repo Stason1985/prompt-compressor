@@ -32,7 +32,7 @@ subscription) is issued manually on request.
 **Price.** Not published yet — the paid license is issued manually on request, and checkout
 is not open. No price is quoted here until it can actually be paid.
 
-**Demo.** <https://optimizator.spru.site/> — before/after examples are in
+**Demo.** <https://optimizator-demo.spru.run/> — before/after examples are in
 [`examples/01-before-after.md`](examples/01-before-after.md).
 
 Repository: <https://github.com/Stason1985/prompt-compressor>

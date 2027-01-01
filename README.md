@@ -42,7 +42,7 @@ MCP-сервер и клиент, которые сжимают размытую
 - 🔌 HTTP API: `https://optimizator-api.spru.run/` (заголовок `X-License-Key`)
 - 🔑 Лицензия: ключ `PC-XXXX-XXXX-XXXX` из Telegram-бота, подставляется автоматически
 - 🤖 Telegram-бот: [@szhmi_zadachu_bot](https://t.me/szhmi_zadachu_bot)
-- 📄 Лендинг: <https://optimizator.spru.site/>
+- 📄 Лендинг: <https://optimizator-demo.spru.run/>
 
 Реальный замер: 24 задачи, средняя экономия **20–22 %** токенов, ни одна задача
 не стала длиннее. Примеры «до и после» — в [`examples/01-before-after.md`](examples/01-before-after.md).
@@ -324,11 +324,11 @@ npx prompt-compressor-spru --license clear                 # удалить кл
 }
 ```
 
-Подробности — на лендинге <https://optimizator.spru.site/>.
+Подробности — на лендинге <https://optimizator-demo.spru.run/>.
 
 ## Лицензия кода
 
 Код клиента — MIT (см. [LICENSE](LICENSE)). Сам сервис — платный продукт,
-его условия: <https://optimizator.spru.site/>.
+его условия: <https://optimizator-demo.spru.run/>.
 
 © 2026 ИП Шакун Станислав Аркадьевич · ИНН 910308853108 · ОГРНИП 318910200037575 · Ялта

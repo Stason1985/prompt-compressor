@@ -43,7 +43,7 @@ prohibitions.
 - 🔌 HTTP API: `https://optimizator-api.spru.run/` (header `X-License-Key`)
 - 🔑 License: key `PC-XXXX-XXXX-XXXX` from the Telegram bot, attached automatically
 - 🤖 Telegram bot: [@szhmi_zadachu_bot](https://t.me/szhmi_zadachu_bot)
-- 📄 Landing page: <https://optimizator.spru.site/>
+- 📄 Landing page: <https://optimizator-demo.spru.run/>
 
 Measured on 24 real tasks: **20–22 %** average token saving (20.2 % medium, 21.7 % high), no task got longer.
 Before/after examples: [`examples/01-before-after.md`](examples/01-before-after.md) (Russian).
@@ -317,11 +317,11 @@ Config examples:
 }
 ```
 
-Details — on the landing page <https://optimizator.spru.site/>.
+Details — on the landing page <https://optimizator-demo.spru.run/>.
 
 ## Code license
 
 The client code is MIT (see [LICENSE](LICENSE)). The service itself is a paid
-product: <https://optimizator.spru.site/>.
+product: <https://optimizator-demo.spru.run/>.
 
 © 2026 IP Shакun Stanislav Arkadyevich · INN 910308853108 · OGRNIP 318910200037575 · Yalta

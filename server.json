@@ -3,7 +3,7 @@
   "name": "io.github.Stason1985/prompt-compressor",
   "description": "Compress verbose prompts: prompt compression, token saver, less LLM cost, no facts lost.",
   "version": "1.3.10",
-  "websiteUrl": "https://optimizator.spru.site/",
+  "websiteUrl": "https://optimizator-demo.spru.run/",
   "remotes": [
     {
       "type": "streamable-http",
@@ -28,7 +28,7 @@
         "lost_facts": 0
       },
       "install": "https://optimizator-demo.spru.run/install.sh",
-      "docs": "https://optimizator.spru.site/"
+      "docs": "https://optimizator-demo.spru.run/"
     }
   },
   "repository": {

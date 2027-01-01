@@ -45,7 +45,7 @@ export SPRU_OPTIMIZER_LICENSE=PC-XXXX-XXXX-XXXX
 # путь файла меняется через SPRU_OPTIMIZER_LICENSE_FILE
 ```
 
-Тарифы и оплата: <https://optimizator.spru.site/>.
+Тарифы и оплата: <https://optimizator-demo.spru.run/>.
 
 
 ## Установка через npm и PyPI

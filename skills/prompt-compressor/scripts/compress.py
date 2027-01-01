@@ -23,7 +23,7 @@ ENDPOINT = "https://optimizator-mcp.spru.run/mcp"
 PROTOCOL_VERSION = "2025-06-18"
 LICENSE_ENV = "SPRU_OPTIMIZER_LICENSE"
 LICENSE_FILE_ENV = "SPRU_OPTIMIZER_LICENSE_FILE"
-PAYMENT_URL = "https://optimizator.spru.site/"
+PAYMENT_URL = "https://t.me/szhmi_zadachu_bot"
 BOT_URL = "https://t.me/szhmi_zadachu_bot"
 
 

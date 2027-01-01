@@ -14,7 +14,7 @@ const LICENSE_FILE_ENV = 'SPRU_OPTIMIZER_LICENSE_FILE';
 const DEFAULT_DIR = path.join(os.homedir(), '.prompt-compressor');
 const DEFAULT_FILE = path.join(DEFAULT_DIR, 'license.json');
 
-const PAYMENT_URL = 'https://optimizator.spru.site/';
+const PAYMENT_URL = 'https://t.me/szhmi_zadachu_bot';
 const BOT_URL = 'https://t.me/szhmi_zadachu_bot';
 const BOT_COMMANDS = '/buy — купить пакет, /license — текущий ключ, /start — справка';
 

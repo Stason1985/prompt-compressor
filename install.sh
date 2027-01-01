@@ -165,7 +165,7 @@ except urllib.error.HTTPError as e:
         print("  • Пакет 300 — 300 ₽ за 300 сжатий, 30 дней.")
         print("")
         print("Как купить: Telegram Stars прямо в боте https://t.me/szhmi_zadachu_bot (любая страна).")
-        print("Для России — СБП по реквизитам вручную: https://optimizator.spru.site/")
+        print("Для России — СБП по реквизитам вручную: реквизиты выдаёт бот https://t.me/szhmi_zadachu_bot")
         print("Ключ выдаёт бот (команда /buy), формат PC-XXXX-XXXX-XXXX.")
         print("")
         print("Как применить ключ:")
@@ -236,7 +236,7 @@ say "Как передать ключ (подхватывается автома
 say "  export SPRU_OPTIMIZER_LICENSE=PC-XXXX-XXXX-XXXX"
 say "  или файл ~/.prompt-compressor/license.json (путь меняется через SPRU_OPTIMIZER_LICENSE_FILE)"
 say "Ключ подставляется сам в заголовке X-License-Key — вручную передавать не нужно."
-say "Документация и тарифы: https://optimizator.spru.site/"
+say "Документация: https://optimizator-demo.spru.run/  Тарифы и оплата: бот https://t.me/szhmi_zadachu_bot"
 
 if [ -n "$CLIENT" ] && [ "$WRITE_CONFIG" -eq 1 ]; then
   say ""
