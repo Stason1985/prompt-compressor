@@ -34,13 +34,18 @@
     "russian",
     "сжатие промптов",
     "промпт",
-    "токены"
+    "токены",
+    "claude-skill",
+    "agent-tool",
+    "ai-skill",
+    "mcp-server",
+    "st-skills"
   ],
   "dependencies": {},
   "engines": {
     "node": ">=18"
   },
-  "homepage": "https://optimizator.spru.site/",
+  "homepage": "https://optimizator-demo.spru.run/",
   "author": "Spru <szhmi@pm.me>",
   "repository": {
     "type": "git",

@@ -3,6 +3,22 @@
 <!-- skills.sh -->
 [![skills.sh](https://skills.sh/Stason1985/prompt-compressor)](https://skills.sh/Stason1985/prompt-compressor) · [skills.sh listing](https://skills.sh/Stason1985/prompt-compressor) · [prompt-compressor-spru on npm](https://www.npmjs.com/package/prompt-compressor-spru)
 
+## Try it free, then a paid key
+
+The trial is open to everyone: install and use it **without a key** — 3 days, 20 compressions
+per day, gated on the server (reinstalling does not reset it). After that a license key is
+needed; it is issued manually on request. A star and a review are not a paywall, they are
+a bonus on top (they belong to the ST Skills portfolio, not to this package):
+
+| Action | What you get | How it is verified |
+|---|---|---|
+| ⭐ GitHub star on [Stason1985/st-skills](https://github.com/Stason1985/st-skills) | +1 month of Pro (all skills and recipes) | automatically, in 2 seconds |
+| 📝 Catalogue review or a case post | Lifetime at 50 % off — a 19 950 ₽ promo code | manually: link or screenshot |
+| 🐛 Case study or bug report | Pro forever | manually: an issue or a public case |
+
+Claim a bonus: https://st-skills.ru/reward/
+Repository: https://github.com/Stason1985/st-skills
+
 ## Install into an AI agent (skills.sh)
 
 ```bash
@@ -191,7 +207,12 @@ The response contains `command`, `body`, `level`, `saving_pct`, `input_tokens`,
   phone numbers, domains and phrases like "do not publish" are preserved at every
   level. If a fact cannot survive compression, no compression happens and the
   response says so.
-- The public MCP endpoint is anonymous, limited to 60 requests per minute per IP.
+- The public MCP endpoint needs no key for the first 3 days (20 compressions per day,
+  then it asks for a license). Rate limit: 60 requests per minute per IP.
+- Compression runs on a remote endpoint: the task text is sent there over HTTPS.
+  The text is not stored and not logged — the server keeps only the license key,
+  the tool name and token counters. There is no offline mode in this version: if
+  the endpoint is unreachable, the client says so instead of pretending it worked.
 - Very short inputs (10–20 tokens) have nothing to compress; on fact-dense tasks
   the saving is smaller, 6–20 %. Measure on your own tasks first.
 
