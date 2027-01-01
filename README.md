@@ -331,4 +331,4 @@ npx prompt-compressor-spru --license clear                 # удалить кл
 Код клиента — MIT (см. [LICENSE](LICENSE)). Сам сервис — платный продукт,
 его условия: <https://optimizator-demo.spru.run/>.
 
-© 2026 ИП Шакун Станислав Аркадьевич · ИНН 910308853108 · ОГРНИП 318910200037575 · Ялта
+© 2026 Prompt Compressor contributors

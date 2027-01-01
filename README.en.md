@@ -324,4 +324,4 @@ Details — on the landing page <https://optimizator-demo.spru.run/>.
 The client code is MIT (see [LICENSE](LICENSE)). The service itself is a paid
 product: <https://optimizator-demo.spru.run/>.
 
-© 2026 IP Shакun Stanislav Arkadyevich · INN 910308853108 · OGRNIP 318910200037575 · Yalta
+© 2026 Prompt Compressor contributors
